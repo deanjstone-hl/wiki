@@ -99,7 +99,6 @@ jobs:
           add-paths: |
             openwiki
             AGENTS.md
-            CLAUDE.md
             .github/workflows/arguswiki-update.yml
           branch: arguswiki/update
           commit-message: "docs: update ArgusWiki"
