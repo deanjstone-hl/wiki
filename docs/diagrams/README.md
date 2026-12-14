@@ -8,7 +8,7 @@ Each step node is a `<g id="step-<flow>-<step>">`, the deep-link contract of [op
 |---|---|---|---|---|
 | [`architecture.html`](architecture.html) | Architecture | `wiki` | `cli` `modes` `agent` `connectors` `auth` `output` `update` `audit` | README.md, AGENTS.md (Fork status, Local divergence), src/, .github/workflows/ |
 | [`update-flow.html`](update-flow.html) | Flow | `wikirun` | `start` `mode` `ingest` `agent` `write` `blocks` `pr` | README.md (Usage, Local Connectors), AGENTS.md, .github/workflows/arguswiki-update.yml, src/ingestion.ts. |
-| [`build-deploy.html`](build-deploy.html) | Pipeline | `wikirel` | `push` `ci` `approve` `test` `release` `install` | scripts/ci.sh, .github/workflows/ (ci.yml, release.yml, audit.yml), scripts/release-with-retry.sh, README.md (Checks and pushing, Releases and promotion). |
+| [`build-deploy.html`](build-deploy.html) | Pipeline | `wikirel` | `push` `ci` `approve` `test` `release` `install` | scripts/ci.sh, .github/workflows/ (ci.yml, audit.yml), README.md (Checks and pushing, Releases and promotion). The `test` and `release` nodes show that a deploy push runs nothing: the Release workflow was removed ([config/1979](https://github.com/deanjstone-hl/config/issues/1979)). |
 
 ## Not drawn
 
