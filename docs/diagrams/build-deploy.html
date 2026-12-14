@@ -61,11 +61,11 @@
   <div class="frame">
     <p class="eyebrow">Pipeline</p>
     <h1>wiki build and deploy</h1>
-    <p class="lede">CI runs one script on every push. A promotion to deploy tests again, then cuts a release; there is no host install.</p>
+    <p class="lede">CI runs one script on every push. A promotion to deploy runs no workflow; there is no host install.</p>
     <div class="scroll">
     <svg viewBox="0 0 360 612" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="wikirel-title wikirel-desc">
       <title id="wikirel-title">wiki build and deploy</title>
-      <desc id="wikirel-desc">A trunk push to main runs the CI workflow, which runs scripts/ci.sh: install, typecheck, lint, format, build, smoke test, unit tests and shell syntax. The owner's Approve fast-forwards deploy. That push starts Release: a test job re-runs ci.sh, then semantic-release tags a version and publishes release notes. It commits nothing back and posts no issue comments. A CLI has no host install.</desc>
+      <desc id="wikirel-desc">A trunk push to main runs the CI workflow, which runs scripts/ci.sh: install, typecheck, lint, format, build, smoke test, unit tests and shell syntax. The owner's Approve fast-forwards deploy. That push runs no workflow and cuts no version: the Release workflow was removed (deanjstone-hl/config#1979). A CLI has no host install.</desc>
       <defs>
         <marker id="wikirel-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="head-soft" points="0 0, 8 3, 0 6"/></marker>
         <marker id="wikirel-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="head-teal" points="0 0, 8 3, 0 6"/></marker>
@@ -92,26 +92,26 @@
 </g>
 <g id="step-wikirel-test" class="step">
 <rect class="node" x="8" y="240" width="344" height="48" rx="6"/>
-<text class="name" x="180" y="261">Test before release</text>
-<text class="sub" x="180" y="276">ci.sh again on the promoted commit</text>
+<text class="name" x="180" y="261">Promotion</text>
+<text class="sub" x="180" y="276">no workflow on a deploy push (config#1979)</text>
 </g>
 <g id="step-wikirel-release" class="step">
 <rect class="node" x="8" y="312" width="344" height="48" rx="6"/>
-<text class="name" x="180" y="333">Release</text>
-<text class="sub" x="180" y="348">semantic-release tag, GitHub release notes</text>
+<text class="name" x="180" y="333">Version</text>
+<text class="sub" x="180" y="348">none: no release.yml, no tag, no release</text>
 </g>
 <g id="step-wikirel-install" class="step">
 <rect class="node ext" x="8" y="384" width="344" height="48" rx="6"/>
 <text class="name" x="180" y="405">Host install</text>
 <text class="sub" x="180" y="420">none: a CLI, nothing to deploy</text>
 </g>
-<text class="note" x="8" y="474">The release retries a rejected tag push up to 3 times</text>
-<text class="note" x="8" y="488">and comments on no issues or PRs: the history cites</text>
-<text class="note" x="8" y="502">issue numbers that do not exist in this repo (wiki#4).</text>
-<text class="note" x="8" y="520">workflow_dispatch re-runs a failed release and refuses</text>
-<text class="note" x="8" y="534">any ref but deploy.</text>
-<text class="note" x="8" y="552">A promotion of only chore, docs, ci, test or refactor</text>
-<text class="note" x="8" y="566">commits releases nothing.</text>
+<text class="note" x="8" y="474">The Release workflow, .releaserc.json and</text>
+<text class="note" x="8" y="488">release-with-retry.sh are gone, so a deploy push</text>
+<text class="note" x="8" y="502">starts nothing and cuts no version or tag</text>
+<text class="note" x="8" y="516">(deanjstone-hl/config#1979).</text>
+<text class="note" x="8" y="538">What is live is the deploy head SHA on the</text>
+<text class="note" x="8" y="552">ops-hub promotion card. Conventional Commits</text>
+<text class="note" x="8" y="566">still apply to every commit.</text>
 <rect class="node " x="8" y="590" width="14" height="10" rx="2"/>
 <text class="key" x="28" y="599">Step</text>
 <rect class="node focal" x="62.8" y="590" width="14" height="10" rx="2"/>
@@ -122,7 +122,7 @@
 <text class="key" x="212.8" y="599">Flow</text>
     </svg>
     </div>
-    <p class="src">Sources: <code>scripts/ci.sh</code>, <code>.github/workflows/</code> (<code>ci.yml</code>, <code>release.yml</code>, <code>audit.yml</code>), <code>scripts/release-with-retry.sh</code>, <code>README.md</code> (Checks and pushing, Releases and promotion).</p>
+    <p class="src">Sources: <code>scripts/ci.sh</code>, <code>.github/workflows/</code> (<code>ci.yml</code>, <code>audit.yml</code>), <code>README.md</code> (Checks and pushing, Releases and promotion).</p>
   </div>
 </body>
 </html>

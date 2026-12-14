@@ -361,14 +361,9 @@ Branch + PR: work on a branch off `origin/main` in your own worktree, push small
 
 A version is cut only when the owner promotes `main` to the `deploy` branch (the Approve on the ops-hub promotion card, a fast-forward of `deploy` to a SHA already on `main`). A merge to `main` never releases.
 
-Each push to `deploy` runs the **Release** workflow (`.github/workflows/release.yml`), two jobs in order:
+Wiki carries no `Release` workflow: it was removed on the deploy rules' decision ([config/1979](https://github.com/deanjstone-hl/config/issues/1979), [argus-config/1504](https://github.com/deanjstone-hl/argus-config/issues/1504)), together with `.releaserc.json`, `scripts/release-with-retry.sh` and their tests. A push to `deploy` therefore starts no workflow and cuts no version or tag; what is live is the `deploy` head SHA, shown on the hub's promotion card. Wiki is a CLI with no host install, so a promotion runs no deploy script either.
 
-1. **Test before release (typecheck, lint, build, unit tests)** runs `scripts/ci.sh`, the same gate as the pull request CI, on the promoted commit.
-2. **Release** needs the test job, so a red test means no version. semantic-release tags one version and publishes the GitHub Release notes (through `scripts/release-with-retry.sh`, which redoes a rejected tag push up to 3 times); it commits nothing back to `deploy`. A promotion made only of chore, docs, ci, test or refactor commits releases nothing.
-
-The release posts no comments on issues or pull requests (`successComment` and `failComment` are off in `.releaserc.json`): this repo's history is the split-out `apps/wiki` history, whose commit messages cite argus issue numbers that do not exist here, and the comment step fails the run on each one after the tag is already published (wiki#4). `test/release-config.test.ts` pins the setting.
-
-`workflow_dispatch` re-runs a failed release, and refuses any ref but `deploy`. Wiki is a CLI with no host install, so a promotion runs no deploy script.
+Conventional Commits still apply to every commit and PR title, and the versions already tagged and the `CHANGELOG.md` history stay as they are.
 
 ## Contributing
 
