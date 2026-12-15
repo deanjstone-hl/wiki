@@ -152,26 +152,26 @@ describe("sanitizeDiagnosticText", () => {
   });
 
   test("redacts the exact value of OPENAI_COMPATIBLE_API_KEY set in the environment", () => {
-    process.env.OPENAI_COMPATIBLE_API_KEY = "compatible-secret-key-99999";
+    process.env.OPENAI_COMPATIBLE_API_KEY = "compatible-secret-placeholder";
 
     const result = sanitizeDiagnosticText(
-      "request failed with key compatible-secret-key-99999 attached",
+      "request failed with key compatible-secret-placeholder attached",
     );
 
-    expect(result).not.toContain("compatible-secret-key-99999");
+    expect(result).not.toContain("compatible-secret-placeholder");
     expect(result).toContain("[REDACTED:OPENAI_COMPATIBLE_API_KEY]");
   });
 
   test("redacts the exact value of BEDROCK_AWS_SECRET_ACCESS_KEY set in the environment", () => {
     const originalSecretKey = process.env.BEDROCK_AWS_SECRET_ACCESS_KEY;
-    process.env.BEDROCK_AWS_SECRET_ACCESS_KEY = "aws-secret-key-abcdef123456";
+    process.env.BEDROCK_AWS_SECRET_ACCESS_KEY = "aws-secret-placeholder";
 
     try {
       const result = sanitizeDiagnosticText(
-        "request failed with key aws-secret-key-abcdef123456 attached",
+        "request failed with key aws-secret-placeholder attached",
       );
 
-      expect(result).not.toContain("aws-secret-key-abcdef123456");
+      expect(result).not.toContain("aws-secret-placeholder");
       expect(result).toContain("[REDACTED:BEDROCK_AWS_SECRET_ACCESS_KEY]");
     } finally {
       if (originalSecretKey === undefined) {

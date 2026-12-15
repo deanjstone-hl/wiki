@@ -27,9 +27,9 @@ afterEach(() => {
 describe("needsCredentialSetup", () => {
   test("requires provider setup for an invalid configured provider", () => {
     process.env.ARGUSWIKI_PROVIDER = "bogus";
-    process.env.OPENROUTER_API_KEY = "sk-or-v1-placeholder";
+    process.env.OPENROUTER_API_KEY = "sk-or-placeholder";
     process.env.ARGUSWIKI_MODEL_ID = "z-ai/glm-5.2";
-    process.env.LANGSMITH_API_KEY = "lsv2_placeholder";
+    process.env.LANGSMITH_API_KEY = "lsv-placeholder";
 
     expect(needsCredentialSetup()).toBe(true);
   });
